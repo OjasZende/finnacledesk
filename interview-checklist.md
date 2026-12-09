@@ -35,12 +35,14 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. module 01 : the agent takes the input, agent calls the gemini api, gemini api processes the input prompt and gives out the output.
+  module 02: A RAG is introduced, we provide a set of rules, the agent answers only according to the context of those rules. the rules are chunked, when a prompt is provided, the agent scans the rules, and then cites the rules which are given in the document. 
+2. I know the AI's answer is right by verifying if the citation provided by it is present in the rules.
 3.
 4. The model tries again and again for 3 times, with each retry taking a exponentially higher time. and at the end if nothing happens or fails to connect then generate an error response
-5. 
-6.
-7. each answer costs input tokens + output tokens
-8.
-9.
+5. All the data goes to the agent except the .env files. they go to gitignore and stay on your computer.
+6. Module 02: algorithm is similarity search performed on vectors. Due to we have to find the most similar or the most related answer to the prompt. the rag rules are chunked and stored as vectors, similarly input is processed/ embedded/ tokenised in the form of vectors and then similarity search is performed in vector databases. then cosine thetha is derived and then we subtract it from 1 and then the smallest answer is considered.
+7. module 01: each answer costs input tokens + output tokens
+  module 02: input tokens + similarity search + output tokens
+8. module 01: I built a small gemini wrapper, which was getting the input and then calling the api and processing the output. I worked on kiro, pasting the prompts provided and checking at each stop. tags were module 01. kiro recommended retries to be calculated at different speeds. i rejected it and gave what was recommended to calculate the retries exponentially.  
+module 02: I built a rag agent which after processing input, scans the rules and gives the output only according to the rule document provided by citing the rules. tags are module-2. every recommendation of kiro was according to the plan.
