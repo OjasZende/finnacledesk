@@ -1,0 +1,38 @@
+
+STDERR:
+2026-12-09 16:55:45,634 - __main__ - INFO - ============================================================
+2026-12-09 16:55:45,634 - __main__ - INFO - Building Finance Handbook Index
+2026-12-09 16:55:45,634 - __main__ - INFO - ============================================================
+2026-12-09 16:55:45,635 - __main__ - INFO - Downloading handbook from https://docs.google.com/document/d/1dq_q2xNyQ7LyqSQcD4y9yqPmfOv6tFvnbwIpGgJvt18/export?format=md
+2026-12-09 16:55:46,223 - httpx - INFO - HTTP Request: GET https://docs.google.com/document/d/1dq_q2xNyQ7LyqSQcD4y9yqPmfOv6tFvnbwIpGgJvt18/export?format=md "HTTP/1.1 307 Temporary Redirect"
+2026-12-09 16:55:46,673 - httpx - INFO - HTTP Request: GET https://doc-0s-8g-docstext.googleusercontent.com/export/i8jkfr993o4ih0r33uqtcnb3ug/4alna81a327kq8nejllcg2ihqk/1796815545000/111237995292590972745/*/1dq_q2xNyQ7LyqSQcD4y9yqPmfOv6tFvnbwIpGgJvt18?format=md "HTTP/1.1 200 OK"
+2026-12-09 16:55:46,673 - __main__ - INFO - Downloaded handbook: 3916 characters
+2026-12-09 16:55:46,680 - __main__ - INFO - Saved handbook to: handbook\finance-policy.md
+2026-12-09 16:55:47,191 - __main__ - INFO - Generating embeddings for 12 passages...
+2026-12-09 16:55:47,837 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:48,455 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:48,940 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:49,441 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:49,907 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:49,922 - __main__ - INFO -   Embedded 5/12 passages
+2026-12-09 16:55:50,493 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:50,975 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:51,523 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:52,041 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:52,650 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:52,670 - __main__ - INFO -   Embedded 10/12 passages
+2026-12-09 16:55:53,155 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:53,982 - httpx2 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-2:batchEmbedContents "HTTP/1.1 200 OK"
+2026-12-09 16:55:53,989 - __main__ - INFO - Generated 12 embeddings
+2026-12-09 16:55:54,003 - __main__ - INFO - Building ChromaDB index...
+2026-12-09 16:55:54,003 - __main__ - INFO - Windows C runtime max stdio: 512
+2026-12-09 16:55:54,003 - __main__ - INFO - Raised Windows C runtime max stdio to: 2048
+2026-12-09 16:55:54,209 - __main__ - INFO - Deleted existing collection: finance_handbook
+2026-12-09 16:55:54,299 - __main__ - INFO - Stored 12 passages in ChromaDB collection 'finance_handbook'
+2026-12-09 16:55:54,299 - __main__ - INFO - Index saved to: chroma_data/
+2026-12-09 16:55:54,299 - __main__ - INFO - ============================================================
+2026-12-09 16:55:54,299 - __main__ - INFO - \u2713 Index building complete!
+2026-12-09 16:55:54,299 - __main__ - INFO -   - Handbook: handbook\finance-policy.md
+2026-12-09 16:55:54,299 - __main__ - INFO -   - Index: chroma_data/
+2026-12-09 16:55:54,301 - __main__ - INFO -   - Rules indexed: 12
+2026-12-09 16:55:54,301 - __main__ - INFO - ============================================================
