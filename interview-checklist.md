@@ -38,8 +38,9 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
-5.
+4. The model tries again and again for 3 times, with each retry taking a exponentially higher time. and at the end if nothing happens or fails to connect then generate an error response
+5. 
 6.
-7.
+7. each answer costs input tokens + output tokens
 8.
+9.
