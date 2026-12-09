@@ -30,6 +30,13 @@ class GeminiAPIError(Exception):
 
 # Given: LangSmith records each call as an AI step, with its model, tokens and cost.
 # It reads the token counts from the "usage_metadata" in the dict you return.
+def _convert_to_gemini_error(retry_state):
+    """Callback to convert retry failure to GeminiAPIError."""
+    raise GeminiAPIError(f"Failed to call Gemini after {retry_state.attempt_number} attempts")
+
+
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4), 
+       retry_error_callback=_convert_to_gemini_error)
 @traceable(run_type="llm", name="gemini_call",
            metadata={"ls_provider": "google_genai", "ls_model_name": MODEL_NAME})
 def call_gemini(message_text: str, system_instruction: str) -> dict:
@@ -49,4 +56,34 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    start_time = time.time()
+    
+    # Create client and call API (let exceptions propagate for retry)
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    config = types.GenerateContentConfig(system_instruction=system_instruction)
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=message_text,
+        config=config
+    )
+    
+    # Extract reply text
+    reply_text = getattr(response, "text", "")
+    
+    # Extract and map token counts
+    usage = response.usage_metadata
+    usage_metadata = {
+        "input_tokens": usage.prompt_token_count,
+        "output_tokens": usage.candidates_token_count,
+        "total_tokens": usage.total_token_count
+    }
+    
+    # Calculate duration
+    duration = time.time() - start_time
+    
+    # Return result
+    return {
+        "reply": reply_text,
+        "usage_metadata": usage_metadata,
+        "duration": duration
+    }
