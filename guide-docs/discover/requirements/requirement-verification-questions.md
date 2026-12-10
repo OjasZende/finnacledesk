@@ -14,7 +14,7 @@ For example, if today is December 9, 2026 and the receipt is dated November 9, 2
 
 The test shows November 9 passes and November 8 fails when today is December 9, which is 30 and 31 days respectively using (today - date).days.
 
-[Answer]:
+[Answer]:C, Today (the course date) minus the expense date: 30 days passes, 31 fails and is refused under FIN-003.
 
 ## Question 2: Vendor normalization for duplicates
 When comparing vendor names for duplicates, what level of normalization should we apply?
@@ -26,7 +26,7 @@ When comparing vendor names for duplicates, what level of normalization should w
 
 The test shows "Cafe  Aroma " (with extra spaces) should match "CAFE AROMA".
 
-[Answer]:
+[Answer]: C, Change both names to capitals and remove extra spaces before comparing them. Build a set of (vendor, date) pairs once from the earlier claims, and look each new claim up in it.
 
 ## Question 3: Order of rule checking when multiple rules fail
 If a claim fails both FIN-003 (deadline) and FIN-008 (duplicate), which rule should be reported as `decided_by`?
@@ -38,7 +38,7 @@ If a claim fails both FIN-003 (deadline) and FIN-008 (duplicate), which rule sho
 
 The test says "a duplicate wins over the deadline", meaning FIN-008 takes precedence.
 
-[Answer]:
+[Answer]: B, The test says "a duplicate wins over the deadline", meaning FIN-008 takes precedence.
 
 ## Question 4: What to do if expense_date is not a valid date string
 If the claim's expense_date field is malformed (not YYYY-MM-DD format or invalid), should we:
@@ -50,7 +50,7 @@ If the claim's expense_date field is malformed (not YYYY-MM-DD format or invalid
 
 This keeps the function safe: if we can't parse a date, we don't approve it.
 
-[Answer]:
+[Answer]: A, Send to manager review. 
 
 ---
 

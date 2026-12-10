@@ -38,28 +38,33 @@ For each question, write two or three sentences in your own words, with one real
 1. module 01 : the agent takes the input, agent calls the gemini api, gemini api processes the input prompt and gives out the output.
   module 02: A RAG is introduced, we provide a set of rules, the agent answers only according to the context of those rules. the rules are chunked, when a prompt is provided, the agent scans the rules, and then cites the rules which are given in the document.  
 module 3a: model asks for the tool, but the code doesnt return the tool yet. it will happen after module 3b.  
-module 3b: The gemini checks whether the asker id is valid, next it asks mcp server for either tools or handbook, then accordingly it runs the tool or scans the handbook and then returns the output.
+module 3b: The gemini checks whether the asker id is valid, next it asks mcp server for either tools or handbook, then accordingly it runs the tool or scans the handbook and then returns the output.  
+module 4: gemini scans the receipt and then prints the values. then a python code checks duplication, duration, grade. anything malicious is sent to the manager. 
 
 2. I know the AI's answer is right by verifying if the citation provided by it is present in the rules.
 module 3a: the model is not allowed to return someone else's expense claim, it does that by checking the asker id and ctx.  
 
 3.  module 3a: the agent is not allowed to read the direct claims, it is handled by ctx.  
-module 3b: the agent is not allowed to check the direct claims of the asker as well as not take more than 4 calls, it is enforced by keeping a track of the count in the state.
+module 3b: the agent is not allowed to check the direct claims of the asker as well as not take more than 4 calls, it is enforced by keeping a track of the count in the state.  
+module 4: agent is not allowed to act as brain and take any decision, it happens only through code.
 
 4. module 01: The model tries again and again for 3 times, with each retry taking a exponentially higher time. and at the end if nothing happens or fails to connect then generate an error response  
 
 5. All the data goes to the agent except the .env files. they go to gitignore and stay on your computer.  
 module 3a: model only calls the tool, only the tool docstring goes to the model, asker never taken from the message.  
 
-5. Module 02: algorithm is similarity search performed on vectors. Due to we have to find the most similar or the most related answer to the prompt. the rag rules are chunked and stored as vectors, similarly input is processed/ embedded/ tokenised in the form of vectors and then similarity search is performed in vector databases. then cosine thetha is derived and then we subtract it from 1 and then the smallest answer is considered.  
-module 3b: agent uses a graph (langraph) to keep track of the states and loop around max up to 4 times. , the guard uses string check on the employee id input before giving it to the model, if employee id and asker id is not matched then id is not sent to the model. 
+6. Module 02: algorithm is similarity search performed on vectors. Due to we have to find the most similar or the most related answer to the prompt. the rag rules are chunked and stored as vectors, similarly input is processed/ embedded/ tokenised in the form of vectors and then similarity search is performed in vector databases. then cosine thetha is derived and then we subtract it from 1 and then the smallest answer is considered.  
+module 3b: agent uses a graph (langraph) to keep track of the states and loop around max up to 4 times. , the guard uses string check on the employee id input before giving it to the model, if employee id and asker id is not matched then id is not sent to the model.  
+module 4: rule card uses decision table from the file. duplicate check uses set/dictionary to check earlier claims of employees.
 
 7. module 01: each answer costs input tokens + output tokens
   module 02: input tokens + similarity search + output tokens  
 module 3a: input tokens + tool fetch + output tokens.  
-module 3b: input tokens + tools fetch + tool run + output tokens 
+module 3b: input tokens + tools fetch + tool run + output tokens  
+module 4: input tokens + image process + rules check + output tokens
 
 8. module 01: I built a small gemini wrapper, which was getting the input and then calling the api and processing the output. I worked on kiro, pasting the prompts provided and checking at each stop. tags were module 01. kiro recommended retries to be calculated at different speeds. i rejected it and gave what was recommended to calculate the retries exponentially.  
 module 02: I built a rag agent which after processing input, scans the rules and gives the output only according to the rule document provided by citing the rules. tags are module-2. every recommendation of kiro was according to the plan.  
 module 3a: i built a check expense claims tool which gets the asker id and outputs the expense claims of the asker id. module 3 tag. currently only the tool is built, 3b will build the caller.  
-module 3b: i built a agent that first checks the employee id with asker id before passing anything to model, then it calls the model to fetch mcp tools or handbook rules, then model runs the tools or checks rules using similarity search and then gives the output accordingly.
+module 3b: i built a agent that first checks the employee id with asker id before passing anything to model, then it calls the model to fetch mcp tools or handbook rules, then model runs the tools or checks rules using similarity search and then gives the output accordingly.  
+module 4: i built the agent which checks the uploaded receipt, scans the receipt, and then performs checks of duplication, duration, and grade to verify uploaded employee claims.
