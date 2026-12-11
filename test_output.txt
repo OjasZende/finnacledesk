@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: c:\Users\OJAS\Workspaces\FinnacleDesk
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.15.1, cov-7.1.0
+collected 3 items
+
+tests\test_module6.py ...                                                [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\cacheprovider.py:487
+  C:\Users\OJAS\Workspaces\FinnacleDesk\.venv\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path c:\Users\OJAS\Workspaces\FinnacleDesk\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'c:\\Users\\OJAS\\Workspaces\\FinnacleDesk\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 3 passed, 1 warning in 1.18s =========================

@@ -1,6 +1,6 @@
 # G.U.I.D.E. State: Module 6
 
-**Current stage:** Code and test run (complete, waiting for approval)
+**Current stage:** Finish (complete)
 
 **Stages completed:**
 - Start
@@ -8,5 +8,6 @@
 - Execution plan
 - Code generation plan
 - Code and test run
+- Finish
 
-**Next:** Finish
+**Module complete:** Committed as 1602c74

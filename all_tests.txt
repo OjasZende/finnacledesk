@@ -1,0 +1,62 @@
+EEEEEEE....EEEEEEEEE..........................................           [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_status_in_plain_words[manager_review--waiting for your manager's review] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_status_in_plain_words[approved-manager-approved by your manager] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_status_in_plain_words[rejected-manager-rejected by your manager] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_status_in_plain_words[approved-AUTO-001-approved automatically] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_status_in_plain_words[refused-FIN-008-refused (FIN-008)] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+___ ERROR at setup of test_a_token_is_taken_from_a_full_link_or_on_its_own ____
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+___ ERROR at setup of test_the_inbox_lists_a_claim_waiting_for_the_manager ____
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_____ ERROR at setup of test_a_receipt_is_read_and_waits_for_confirmation _____
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+________ ERROR at setup of test_a_correction_changes_the_waiting_claim ________
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_________________ ERROR at setup of test_cancel_files_nothing _________________
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+________ ERROR at setup of test_yes_files_the_claim_with_the_decision _________
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_text_that_gives_orders_sends_an_approved_claim_to_the_manager _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_not_a_meal_or_over_the_auto_limit_goes_to_the_manager[other-500] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+_ ERROR at setup of test_not_a_meal_or_over_the_auto_limit_goes_to_the_manager[meal-2400] _
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+________ ERROR at setup of test_a_refusal_from_the_three_rules_stands _________
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+__ ERROR at setup of test_an_unknown_answer_from_decide_claim_never_approves __
+E   PermissionError: [WinError 5] Access is denied: 'C:\\Users\\OJAS\\AppData\\Local\\Temp\\pytest-of-OJAS'
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\cacheprovider.py:487
+  C:\Users\OJAS\Workspaces\FinnacleDesk\.venv\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path c:\Users\OJAS\Workspaces\FinnacleDesk\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'c:\\Users\\OJAS\\Workspaces\\FinnacleDesk\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+.venv\Lib\site-packages\_pytest\cacheprovider.py:439
+  C:\Users\OJAS\Workspaces\FinnacleDesk\.venv\Lib\site-packages\_pytest\cacheprovider.py:439: PytestCacheWarning: could not create cache path c:\Users\OJAS\Workspaces\FinnacleDesk\.pytest_cache\v\cache\lastfailed: [WinError 5] Access is denied: 'c:\\Users\\OJAS\\Workspaces\\FinnacleDesk\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/lastfailed", current_lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_given_approvals.py::test_status_in_plain_words[manager_review--waiting for your manager's review]
+ERROR tests/test_given_approvals.py::test_status_in_plain_words[approved-manager-approved by your manager]
+ERROR tests/test_given_approvals.py::test_status_in_plain_words[rejected-manager-rejected by your manager]
+ERROR tests/test_given_approvals.py::test_status_in_plain_words[approved-AUTO-001-approved automatically]
+ERROR tests/test_given_approvals.py::test_status_in_plain_words[refused-FIN-008-refused (FIN-008)]
+ERROR tests/test_given_approvals.py::test_a_token_is_taken_from_a_full_link_or_on_its_own
+ERROR tests/test_given_approvals.py::test_the_inbox_lists_a_claim_waiting_for_the_manager
+ERROR tests/test_given_receipts.py::test_a_receipt_is_read_and_waits_for_confirmation
+ERROR tests/test_given_receipts.py::test_a_correction_changes_the_waiting_claim
+ERROR tests/test_given_receipts.py::test_cancel_files_nothing - PermissionErr...
+ERROR tests/test_given_receipts.py::test_yes_files_the_claim_with_the_decision
+ERROR tests/test_given_receipts.py::test_text_that_gives_orders_sends_an_approved_claim_to_the_manager
+ERROR tests/test_given_receipts.py::test_not_a_meal_or_over_the_auto_limit_goes_to_the_manager[other-500]
+ERROR tests/test_given_receipts.py::test_not_a_meal_or_over_the_auto_limit_goes_to_the_manager[meal-2400]
+ERROR tests/test_given_receipts.py::test_a_refusal_from_the_three_rules_stands
+ERROR tests/test_given_receipts.py::test_an_unknown_answer_from_decide_claim_never_approves
+46 passed, 2 warnings, 16 errors in 28.12s

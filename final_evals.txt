@@ -1,0 +1,18 @@
+
+Error while loading plugin "pytest11".
+.venv\Lib\site-packages\anyio\pytest_plugin.py:309: in <module>
+    @pytest.fixture(scope="module", params=get_available_backends())
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_core\_eventloop.py:157: in get_available_backends
+    get_async_backend(backend_name)
+.venv\Lib\site-packages\anyio\_core\_eventloop.py:210: in get_async_backend
+    module = import_module(f"anyio._backends._{asynclib_name}")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\anyio\_backends\_asyncio.py:4: in <module>
+    import asyncio
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\__init__.py:43: in <module>
+    from .windows_events import *
+..\..\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\windows_events.py:8: in <module>
+    import _overlapped
+E   OSError: [WinError 10106] The requested service provider could not be loaded or initialized
+
