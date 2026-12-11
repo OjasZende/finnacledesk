@@ -46,7 +46,8 @@ module 3a: the model is not allowed to return someone else's expense claim, it d
 
 3.  module 3a: the agent is not allowed to read the direct claims, it is handled by ctx.  
 module 3b: the agent is not allowed to check the direct claims of the asker as well as not take more than 4 calls, it is enforced by keeping a track of the count in the state.  
-module 4: agent is not allowed to act as brain and take any decision, it happens only through code.
+module 4: agent is not allowed to act as brain and take any decision, it happens only through code.  
+module 5: the agent is not allowed to approve indefinite claims or the claims which are not obeying the rules. it is also not allowed to override the approve or reject once its clicked. it is enforced using the python code where we return true for the approval only if the cursor.rowcount is 1.
 
 4. module 01: The model tries again and again for 3 times, with each retry taking a exponentially higher time. and at the end if nothing happens or fails to connect then generate an error response  
 
@@ -55,7 +56,8 @@ module 3a: model only calls the tool, only the tool docstring goes to the model,
 
 6. Module 02: algorithm is similarity search performed on vectors. Due to we have to find the most similar or the most related answer to the prompt. the rag rules are chunked and stored as vectors, similarly input is processed/ embedded/ tokenised in the form of vectors and then similarity search is performed in vector databases. then cosine thetha is derived and then we subtract it from 1 and then the smallest answer is considered.  
 module 3b: agent uses a graph (langraph) to keep track of the states and loop around max up to 4 times. , the guard uses string check on the employee id input before giving it to the model, if employee id and asker id is not matched then id is not sent to the model.  
-module 4: rule card uses decision table from the file. duplicate check uses set/dictionary to check earlier claims of employees.
+module 4: rule card uses decision table from the file. duplicate check uses set/dictionary to check earlier claims of employees.  
+module 5: the claims life uses a state machine which tracks the states of claims so that once you ahead in the approval stage as a manger, you cannot go back. also it uses one change update (idempotent) rule so that changes can be made only once. to secure the links of approve and reject, it uses hmac-sha256 so that even one character change in the link refuses the link.
 
 7. module 01: each answer costs input tokens + output tokens
   module 02: input tokens + similarity search + output tokens  
@@ -67,4 +69,5 @@ module 4: input tokens + image process + rules check + output tokens
 module 02: I built a rag agent which after processing input, scans the rules and gives the output only according to the rule document provided by citing the rules. tags are module-2. every recommendation of kiro was according to the plan.  
 module 3a: i built a check expense claims tool which gets the asker id and outputs the expense claims of the asker id. module 3 tag. currently only the tool is built, 3b will build the caller.  
 module 3b: i built a agent that first checks the employee id with asker id before passing anything to model, then it calls the model to fetch mcp tools or handbook rules, then model runs the tools or checks rules using similarity search and then gives the output accordingly.  
-module 4: i built the agent which checks the uploaded receipt, scans the receipt, and then performs checks of duplication, duration, and grade to verify uploaded employee claims.
+module 4: i built the agent which checks the uploaded receipt, scans the receipt, and then performs checks of duplication, duration, and grade to verify uploaded employee claims.  
+module 5: i built a manager approval stage so that the claims which are not auto approved or not auto rejected, they are sent to the manager which then approves/rejects and confirms the approval. tag is module 5.
