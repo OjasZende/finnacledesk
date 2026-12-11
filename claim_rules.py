@@ -3,30 +3,8 @@
 claim_decision.py (given) gathers everything this function needs and calls it.
 """
 
-from datetime import date, datetime
-
-
-def _rupees(amount: float) -> str:
-    """Format an amount as rupees with comma separators."""
-    if float(amount).is_integer():
-        return f"₹{amount:,.0f}"
-    return f"₹{amount:,.2f}"
-
-
-def _normalize_vendor(vendor: str) -> str:
-    """Normalize vendor name: uppercase and collapse whitespace to single spaces."""
-    return " ".join(vendor.upper().split())
-
-
-def _build_duplicate_set(earlier_claims: list[dict]) -> set:
-    """Build a set of (normalized_vendor, date) pairs for O(1) duplicate lookup."""
-    duplicates = set()
-    for claim in earlier_claims:
-        normalized = _normalize_vendor(claim.get("vendor", ""))
-        date_str = claim.get("expense_date", "")
-        if normalized and date_str:
-            duplicates.add((normalized, date_str))
-    return duplicates
+import re
+from datetime import date
 
 
 def decide_claim(claim: dict, rules: dict, earlier_claims: list[dict], today: date) -> dict:
@@ -52,98 +30,32 @@ def decide_claim(claim: dict, rules: dict, earlier_claims: list[dict], today: da
       limit known for the grade): anything not clearly fine goes to a person, never to approval.
     Each check is {"rule_id": ..., "name": ..., "checked": "<what was compared>", "passed": True/False}.
     """
-    # Parse the expense date to a date object for comparison
-    try:
-        expense_date = datetime.strptime(claim["expense_date"], "%Y-%m-%d").date()
-    except (ValueError, KeyError):
-        # Can't parse the date → can't verify → escalate to manager
-        return {
-            "decision": "manager_review",
-            "decided_by": "",
-            "checks": []
-        }
-    
-    # Build the duplicate detection set once for O(1) lookups
-    duplicate_set = _build_duplicate_set(earlier_claims)
-    
-    # Extract values from the claim
-    grade = claim.get("grade", "")
-    amount = float(claim.get("amount", 0))
-    vendor = claim.get("vendor", "")
-    
-    # Get the rules
-    meal_limits = rules.get("meal_limit", {})
-    max_age_days = rules.get("max_age_days", 30)
-    
-    checks = []
-    
-    # FIN-001: Meal limit check
-    limit = meal_limits.get(grade)
-    if limit is None:
-        # No known limit for this grade
-        fin001_passed = False
-        checked_msg = f"grade '{grade}' has no meal limit defined"
-    else:
-        fin001_passed = amount <= limit
-        checked_msg = f"{_rupees(amount)} against limit {_rupees(limit)} for grade {grade}"
-    
-    checks.append({
-        "rule_id": "FIN-001",
-        "name": "Meal limit for grade",
-        "checked": checked_msg,
-        "passed": fin001_passed
-    })
-    
-    # FIN-003: Deadline check (30 days passes, 31 fails)
-    age_days = (today - expense_date).days
-    fin003_passed = age_days <= max_age_days
-    
-    checks.append({
-        "rule_id": "FIN-003",
-        "name": "Within deadline",
-        "checked": f"expense date {expense_date} is {age_days} days old (limit: {max_age_days} days)",
-        "passed": fin003_passed
-    })
-    
-    # FIN-008: Duplicate check
-    normalized_vendor = _normalize_vendor(vendor)
-    is_duplicate = (normalized_vendor, claim["expense_date"]) in duplicate_set
-    fin008_passed = not is_duplicate
-    
-    checks.append({
-        "rule_id": "FIN-008",
-        "name": "Not a duplicate",
-        "checked": f"{vendor} on {claim['expense_date']} against {len(earlier_claims)} earlier claims",
-        "passed": fin008_passed
-    })
-    
-    # Apply decision logic with correct precedence
-    # Duplicate wins over deadline, both win over over-limit
-    if not fin008_passed:
-        # Duplicate is refused under FIN-008
-        return {
-            "decision": "refused",
-            "decided_by": "FIN-008",
-            "checks": checks
-        }
-    elif not fin003_passed:
-        # Past deadline is refused under FIN-003
-        return {
-            "decision": "refused",
-            "decided_by": "FIN-003",
-            "checks": checks
-        }
-    elif not fin001_passed:
-        # Over limit or no limit → manager review
-        return {
-            "decision": "manager_review",
-            "decided_by": "",
-            "checks": checks
-        }
-    else:
-        # All three rules pass → approved
-        return {
-            "decision": "approved",
-            "decided_by": "AUTO-001",
-            "checks": checks
-        }
+    def key(vendor: str, day: str) -> tuple[str, str]:
+        return re.sub(r"\s+", " ", vendor.strip()).lower(), day
+
+    amount = float(claim["amount"])
+    expense_date = date.fromisoformat(claim["expense_date"])
+    limit = rules["meal_limit"].get(str(claim.get("grade") or ""))
+    seen = {key(c["vendor"], c["expense_date"]) for c in earlier_claims}  # one lookup per claim
+
+    age = (today - expense_date).days
+    duplicate = key(claim["vendor"], claim["expense_date"]) in seen
+    checks = [
+        {"rule_id": "FIN-001", "name": "Meal within your grade's limit",
+         "checked": f"₹{amount:,.0f} against the grade {claim.get('grade') or 'unknown'} limit of "
+                    + (f"₹{limit:,.0f}" if limit is not None else "(none found)"),
+         "passed": limit is not None and amount <= limit},
+        {"rule_id": "FIN-003", "name": "Claimed within the deadline",
+         "checked": f"{age} days old on {today.isoformat()}; the limit is {rules['max_age_days']} days",
+         "passed": 0 <= age <= rules["max_age_days"]},
+        {"rule_id": "FIN-008", "name": "Not already claimed",
+         "checked": f"{claim['vendor']} on {claim['expense_date']}: " + ("already claimed" if duplicate else "no earlier claim"),
+         "passed": not duplicate},
+    ]
+    if duplicate:
+        return {"decision": "refused", "decided_by": "FIN-008", "checks": checks}
+    if not checks[1]["passed"]:
+        return {"decision": "refused", "decided_by": "FIN-003", "checks": checks}
+    if checks[0]["passed"]:
+        return {"decision": "approved", "decided_by": "AUTO-001", "checks": checks}
+    return {"decision": "manager_review", "decided_by": "", "checks": checks}
