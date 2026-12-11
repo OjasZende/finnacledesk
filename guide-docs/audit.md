@@ -119,3 +119,8 @@ Are these points covered in questions of assumptions, if not, then add extra que
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 5: the manager decides\"."
 **Done:** Updated audit.md and guide-state.md. Running git add and key check.
 **Decision:** Preparing for commit.
+
+## Commit, 2026-12-11T11:50:00Z
+**Student said:** (Ran git commands)
+**Done:** Key check found no keys in staged files. Committed with message "Module 5: the manager decides". 13 files changed, 787 insertions(+), 4 deletions(-).
+**Decision:** Module 5 complete.
