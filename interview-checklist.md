@@ -39,10 +39,12 @@ For each question, write two or three sentences in your own words, with one real
   module 02: A RAG is introduced, we provide a set of rules, the agent answers only according to the context of those rules. the rules are chunked, when a prompt is provided, the agent scans the rules, and then cites the rules which are given in the document.  
 module 3a: model asks for the tool, but the code doesnt return the tool yet. it will happen after module 3b.  
 module 3b: The gemini checks whether the asker id is valid, next it asks mcp server for either tools or handbook, then accordingly it runs the tool or scans the handbook and then returns the output.  
-module 4: gemini scans the receipt and then prints the values. then a python code checks duplication, duration, grade. anything malicious is sent to the manager. 
+module 4: gemini scans the receipt and then prints the values. then a python code checks duplication, duration, grade. anything malicious is sent to the manager.  
+module 6: there are three parts here, live, record and replay. Evals CI scan the model behaviour after every push and checks whether there is any difference between before and after the push. 
 
 2. I know the AI's answer is right by verifying if the citation provided by it is present in the rules.
 module 3a: the model is not allowed to return someone else's expense claim, it does that by checking the asker id and ctx.  
+module 6: the ai's answer can be checked by checking the evals whether they are right or wrong.
 
 3.  module 3a: the agent is not allowed to read the direct claims, it is handled by ctx.  
 module 3b: the agent is not allowed to check the direct claims of the asker as well as not take more than 4 calls, it is enforced by keeping a track of the count in the state.  
@@ -63,11 +65,13 @@ module 5: the claims life uses a state machine which tracks the states of claims
   module 02: input tokens + similarity search + output tokens  
 module 3a: input tokens + tool fetch + output tokens.  
 module 3b: input tokens + tools fetch + tool run + output tokens  
-module 4: input tokens + image process + rules check + output tokens
+module 4: input tokens + image process + rules check + output tokens  
+module 6: input tokens + recording processing + output tokens.
 
 8. module 01: I built a small gemini wrapper, which was getting the input and then calling the api and processing the output. I worked on kiro, pasting the prompts provided and checking at each stop. tags were module 01. kiro recommended retries to be calculated at different speeds. i rejected it and gave what was recommended to calculate the retries exponentially.  
 module 02: I built a rag agent which after processing input, scans the rules and gives the output only according to the rule document provided by citing the rules. tags are module-2. every recommendation of kiro was according to the plan.  
 module 3a: i built a check expense claims tool which gets the asker id and outputs the expense claims of the asker id. module 3 tag. currently only the tool is built, 3b will build the caller.  
 module 3b: i built a agent that first checks the employee id with asker id before passing anything to model, then it calls the model to fetch mcp tools or handbook rules, then model runs the tools or checks rules using similarity search and then gives the output accordingly.  
 module 4: i built the agent which checks the uploaded receipt, scans the receipt, and then performs checks of duplication, duration, and grade to verify uploaded employee claims.  
-module 5: i built a manager approval stage so that the claims which are not auto approved or not auto rejected, they are sent to the manager which then approves/rejects and confirms the approval. tag is module 5.
+module 5: i built a manager approval stage so that the claims which are not auto approved or not auto rejected, they are sent to the manager which then approves/rejects and confirms the approval. tag is module 5.  
+module 6: built an evals ci which checks the model behaviour before and after the push using github actions. 
